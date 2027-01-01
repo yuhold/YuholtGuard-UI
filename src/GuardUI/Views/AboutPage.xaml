@@ -1,0 +1,81 @@
+<UserControl x:Class="GuardUI.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             PreviewKeyDown="OnPageKeyDown" Foreground="{DynamicResource Ink}">
+    <Grid>
+        <StackPanel x:Name="Overview">
+            <Border Style="{StaticResource Sheet}" Padding="20,16">
+                <StackPanel>
+                    <DockPanel>
+                        <Path Width="58" Height="62" Margin="0,0,16,0" Stretch="Uniform" Fill="{DynamicResource Primary}" AutomationProperties.Name="Guard UI 分层标识" Data="M2,13 L21,2 40,13 21,24 Z M2,21 L6,18.7 21,27.4 36,18.7 40,21 21,32 Z M2,29 L6,26.7 21,35.4 36,26.7 40,29 21,40 Z"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="ProductTitle" FontSize="24" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ProductSubtitle" FontSize="16" Foreground="{DynamicResource Primary}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <WrapPanel Margin="0,16,0,0">
+                        <TextBlock x:Name="AppVersion" AutomationProperties.AutomationId="AboutProductVersion" Margin="0,0,24,8"/>
+                        <TextBlock x:Name="EngineVersion" AutomationProperties.AutomationId="AboutEngineVersion" Margin="0,0,24,8"/>
+                        <TextBlock x:Name="Provider" Margin="0,0,0,8"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="Signature" AutomationProperties.AutomationId="SignatureStatus" Style="{StaticResource Small}"/>
+                    <Button x:Name="LicenseLink" Style="{DynamicResource Action}" Content="查看组件许可" HorizontalAlignment="Left"
+                            Margin="0,16,0,0" AutomationProperties.AutomationId="Licenses" Click="OpenLicenses"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Sheet}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="服务说明" Style="{StaticResource Section}"/>
+                    <TextBlock Text="规则信息" Margin="0,12,0,4" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="RuleSummary" Style="{StaticResource Small}"/>
+                    <TextBlock Text="来源" Margin="0,16,0,4" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="SourceText" Style="{StaticResource Small}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Sheet}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="能力边界" Style="{StaticResource Section}"/>
+                    <TextBlock x:Name="Description" Margin="0,8" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <StackPanel x:Name="LicenseList" Visibility="Collapsed">
+            <Button x:Name="ListBack" Content="返回关于此界面" AutomationProperties.AutomationId="LicensesBack" Click="ReturnToParent"
+                    Style="{StaticResource PlainButton}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+            <Border Style="{StaticResource Sheet}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button Content="刷新" DockPanel.Dock="Right" AutomationProperties.AutomationId="RefreshLicenses"
+                                Style="{StaticResource PlainButton}" Click="RefreshLicenses"/>
+                        <TextBlock Text="组件许可" Style="{StaticResource Section}"/>
+                    </DockPanel>
+                    <TextBlock x:Name="LicenseStatus" Style="{StaticResource Small}" Margin="0,8,0,16"
+                               AutomationProperties.AutomationId="LicenseStatus" AutomationProperties.LiveSetting="Polite"/>
+                    <ItemsControl x:Name="Files" AutomationProperties.AutomationId="LicenseFiles">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource PlainButton}" Click="OpenText" AutomationProperties.Name="{Binding Name}"
+                                        AutomationProperties.AutomationId="{Binding Name}" Margin="0,0,0,4">
+                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        <StackPanel x:Name="Reader" Visibility="Collapsed">
+            <Button x:Name="TextBack" Content="返回组件许可" AutomationProperties.AutomationId="LicenseTextBack" Click="ReturnToParent"
+                    Style="{StaticResource PlainButton}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+            <Border Style="{StaticResource Sheet}">
+                <StackPanel>
+                    <TextBlock x:Name="FileTitle" Style="{StaticResource Section}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <TextBlock x:Name="ReadStatus" Style="{StaticResource Small}" AutomationProperties.LiveSetting="Polite"/>
+
+                    <TextBox x:Name="LicenseText" AutomationProperties.AutomationId="LicenseText" AutomationProperties.LabeledBy="{Binding ElementName=FileTitle}"
+                             IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="360" Foreground="{DynamicResource Ink}" Background="{DynamicResource Surface}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

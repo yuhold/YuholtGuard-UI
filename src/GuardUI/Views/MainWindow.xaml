@@ -1,0 +1,290 @@
+<Window x:Class="GuardUI.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:GuardUI" Title="Guard UI · Desktop Interface" Width="1100" Height="720" MinWidth="790" MinHeight="510"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14" TextOptions.TextFormattingMode="Display"
+        Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource Ink}" UseLayoutRounding="True"
+        WindowStartupLocation="CenterScreen" AllowDrop="False" PreviewDragOver="DragOverTarget" PreviewDrop="DropTarget">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False" CornerRadius="8"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style TargetType="Button" x:Key="Caption">
+            <Setter Property="Width" Value="46"/><Setter Property="Height" Value="36"/>
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/><Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border x:Name="Plate" Background="Transparent" CornerRadius="8"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate" Property="Background" Value="{DynamicResource Line}"/></Trigger>
+                    <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsMouseOver" Value="True"/><Condition Property="Tag" Value="close"/></MultiTrigger.Conditions>
+                        <Setter TargetName="Plate" Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/>
+                    </MultiTrigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Plate" Property="Opacity" Value="0.72"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="md:ButtonAssist.CornerRadius" Value="23"/>
+            <Setter Property="md:ElevationAssist.Elevation" Value="Dp0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Margin" Value="0,4,12,4"/>
+            <Setter Property="Background" Value="{DynamicResource Primary}"/>
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style x:Key="Tonal" TargetType="Button" BasedOn="{StaticResource Action}">
+            <Setter Property="Background" Value="{DynamicResource Surface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Primary}"/>
+        </Style>
+    </Window.Resources>
+    <Border x:Name="FrameBorder" BorderThickness="1" BorderBrush="{DynamicResource Line}" CornerRadius="8">
+    <Grid>
+    <Grid x:Name="LayoutRoot">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="184"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <DockPanel Background="{DynamicResource Rail}">
+            <StackPanel x:Name="Brand" DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,20,8,26">
+                <Path Width="34" Height="38" Stretch="Uniform" Fill="{DynamicResource Primary}" Data="M2,13 L21,2 40,13 21,24 Z M2,21 L6,18.7 21,27.4 36,18.7 40,21 21,32 Z M2,29 L6,26.7 21,35.4 36,26.7 40,29 21,40 Z"/>
+                <StackPanel Margin="9,0,0,0">
+                    <TextBlock x:Name="ProductTitle" MaxWidth="106" TextTrimming="CharacterEllipsis" FontSize="19" FontWeight="Bold"/>
+                    <TextBlock x:Name="ProductSubtitle" MaxWidth="106" TextTrimming="CharacterEllipsis" FontFamily="Segoe UI Semibold" FontSize="13" Foreground="{DynamicResource Muted}"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,12">
+                <Border Height="1" Background="{DynamicResource Line}" Margin="24,0,24,8"/>
+                <RadioButton x:Name="SettingsNav" AutomationProperties.AutomationId="SettingsNav" Tag="CogOutline" Content="设置中心" Style="{StaticResource Nav}" Checked="Navigate"/>
+                <RadioButton x:Name="AboutNav" AutomationProperties.AutomationId="AboutNav" Tag="InformationOutline" Content="关于此界面" Style="{StaticResource Nav}" Checked="Navigate"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <StackPanel>
+                <RadioButton x:Name="HomeNav" AutomationProperties.AutomationId="HomeNav" Tag="HomeOutline" Content="安全首页" Style="{StaticResource Nav}" Checked="Navigate"/>
+                <RadioButton x:Name="ScanNav" AutomationProperties.AutomationId="ScanNav" Tag="Magnify" Content="病毒查杀" Style="{StaticResource Nav}" Checked="Navigate"/>
+                <RadioButton x:Name="ProtectionNav" AutomationProperties.AutomationId="ProtectionNav" Tag="ShieldOutline" Content="安全防护" Style="{StaticResource Nav}" Checked="Navigate"/>
+                <RadioButton x:Name="ToolsNav" AutomationProperties.AutomationId="ToolsNav" Tag="ToolboxOutline" Content="安全工具" Style="{StaticResource Nav}" Checked="Navigate"/>
+                <RadioButton x:Name="QuarantineNav" AutomationProperties.AutomationId="QuarantineNav" Tag="ArchiveOutline" Content="隔离区" Style="{StaticResource Nav}" Checked="Navigate"/>
+                <RadioButton x:Name="HistoryNav" AutomationProperties.AutomationId="HistoryNav" Tag="History" Content="扫描记录" Style="{StaticResource Nav}" Checked="Navigate"/>
+                <RadioButton x:Name="UpdateNav" AutomationProperties.AutomationId="UpdateNav" Tag="Update" Content="更新中心" Style="{StaticResource Nav}" Checked="Navigate"/>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+        <DockPanel x:Name="MainPanel" Grid.Column="1" Margin="32,20,24,24" MaxWidth="1060">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,8,20" MinHeight="48">
+                <Button x:Name="BackButton" AutomationProperties.AutomationId="BackButton" DockPanel.Dock="Left" Style="{StaticResource PlainButton}" Margin="0,0,6,0"
+                        Visibility="Collapsed" WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="返回" ToolTip="返回" Click="Back">
+                    <md:PackIcon Kind="ArrowLeft" Width="22" Height="22"/>
+                </Button>
+                <StackPanel x:Name="LocalLabel" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,145,0">
+                    <md:PackIcon Kind="LockOutline" Width="17" Height="17" Foreground="{DynamicResource Muted}" Margin="0,0,6,0"/>
+                    <TextBlock Style="{StaticResource Small}" Text="Guard UI"/>
+                </StackPanel>
+                <TextBlock x:Name="PageTitle" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="26" FontWeight="SemiBold" Text="安全首页"/>
+            </DockPanel>
+            <Button x:Name="TaskLink" DockPanel.Dock="Top" AutomationProperties.AutomationId="TaskLink" Style="{StaticResource PlainButton}" Click="OpenTask" Visibility="Collapsed" Margin="0,0,8,8"/>
+            <TextBlock x:Name="Notice" MaxHeight="60" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" DockPanel.Dock="Top" AutomationProperties.LiveSetting="Polite" Foreground="{DynamicResource Warning}"
+                       Margin="0,0,8,12" TextWrapping="Wrap" Visibility="Collapsed"/>
+            <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+                <StackPanel Margin="0,0,8,0">
+                    <Border x:Name="Hero" Background="{DynamicResource Hero}" CornerRadius="24" Padding="28,24">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="ArtColumn" Width="0.55*" MaxWidth="270"/></Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="StatusText" AutomationProperties.AutomationId="StatusText" AutomationProperties.LiveSetting="Polite"
+                                           Text="自定义扫描" FontSize="32" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="Hint" MouseLeftButtonDown="ViewPath" MaxHeight="60" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Text="选择检查范围。" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource Muted}" FontSize="15" Margin="0,10,0,18"/>
+                                <StackPanel x:Name="PickActions">
+                                    <WrapPanel>
+                                        <Button x:Name="PickFile" Click="PickFileClick" Style="{StaticResource Action}" AutomationProperties.AutomationId="PickFile" AutomationProperties.Name="选择文件">
+                                            <StackPanel Orientation="Horizontal"><md:PackIcon Kind="FileSearchOutline" Width="20" Height="20" Margin="0,0,8,0"/><TextBlock Text="选择文件"/></StackPanel>
+                                        </Button>
+                                        <Button x:Name="PickFolder" Click="PickFolderClick" Style="{StaticResource Tonal}" AutomationProperties.AutomationId="PickFolder" AutomationProperties.Name="选择文件夹">
+                                            <StackPanel Orientation="Horizontal"><md:PackIcon Kind="FolderOpenOutline" Width="20" Height="20" Margin="0,0,8,0"/><TextBlock Text="选择文件夹"/></StackPanel>
+                                        </Button>
+                                    </WrapPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                        <md:PackIcon Kind="TrayArrowDown" Width="19" Height="19" Foreground="{DynamicResource Muted}" Margin="0,0,7,0"/>
+                                        <TextBlock x:Name="DropHint" Style="{StaticResource Small}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel x:Name="Running" Visibility="Collapsed">
+                                    <ProgressBar x:Name="ProgressMeter" Height="8" Foreground="{DynamicResource Primary}" Background="{DynamicResource Selection}"/>
+                                    <TextBlock x:Name="ProgressCount" AutomationProperties.AutomationId="ProgressCount" Style="{StaticResource Small}" Margin="0,10,0,10"/>
+                                    <Button Click="ViewPath" Content="查看当前路径" HorizontalAlignment="Left" Style="{StaticResource PlainButton}"/>
+                                    <Button x:Name="CancelScan" AutomationProperties.AutomationId="CancelScan" Style="{StaticResource Tonal}"
+                                            HorizontalAlignment="Left" Content="取消扫描" Click="CancelClick"/>
+                                </StackPanel>
+                                <WrapPanel x:Name="ReportActions" Visibility="Collapsed">
+                                    <Button x:Name="Again" AutomationProperties.AutomationId="RetryScan" Style="{StaticResource Action}" Click="Retry" Content="重新扫描"/>
+                                    <Button x:Name="NewScan" AutomationProperties.AutomationId="NewScan" Style="{StaticResource Tonal}" Click="ReturnHome" Content="新建扫描"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <Viewbox Grid.Column="1" MaxHeight="218" Margin="10,0,0,0" IsHitTestVisible="False">
+                                <Grid Width="242" Height="214">
+                                    <Ellipse Width="208" Height="208" Stroke="{DynamicResource Orbit}" Opacity="0.45" StrokeDashArray="3,6"/>
+                                    <Ellipse Width="182" Height="182" Fill="{DynamicResource Orbit}" Opacity="0.16"/>
+                                    <Ellipse Width="144" Height="144" Fill="{DynamicResource Orbit}" Opacity="0.22"/>
+                                    <Ellipse Width="240" Height="122" Stroke="{DynamicResource Orbit}" StrokeThickness="1.5" RenderTransformOrigin="0.5,0.5">
+                                        <Ellipse.RenderTransform><RotateTransform Angle="-26"/></Ellipse.RenderTransform>
+                                    </Ellipse>
+                                    <Ellipse Width="114" Height="114" Fill="{DynamicResource Surface}"/>
+                                    <md:PackIcon Kind="StarFourPoints" Foreground="{DynamicResource Primary}" Width="28" Height="28" Margin="28,28,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    <md:PackIcon Kind="StarFourPoints" Foreground="{DynamicResource Primary}" Width="18" Height="18" Margin="0,0,28,39" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                                    <Ellipse Width="10" Height="10" Fill="{DynamicResource Primary}" Margin="24,0,0,31" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                                    <Path Width="64" Height="64" Stretch="Uniform" Fill="{DynamicResource Primary}" Data="M2,13 L21,2 40,13 21,24 Z M2,21 L6,18.7 21,27.4 36,18.7 40,21 21,32 Z M2,29 L6,26.7 21,35.4 36,26.7 40,29 21,40 Z"/>
+                                </Grid>
+                            </Viewbox>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="Health" Style="{StaticResource Sheet}" Margin="0,16,0,0">
+                        <DockPanel>
+                            <md:PackIcon Kind="ShieldSearch" Width="24" Height="24" Foreground="{DynamicResource Primary}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                            <Button DockPanel.Dock="Right" Content="查看详情" Style="{StaticResource PlainButton}" Click="ViewUpdate"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="EngineStatus" AutomationProperties.AutomationId="EngineStatus" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="Advice" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <local:FeaturePage x:Name="Features" Margin="0,12,0,0"/>
+                    <local:QuarantinePage x:Name="Quarantine"/>
+                    <local:UpdatePage x:Name="Updates"/>
+                    <local:AboutPage x:Name="About"/>
+                    <StackPanel x:Name="Filters">
+                        <WrapPanel Margin="0,0,0,12">
+                            <TextBox x:Name="HistorySearch" Width="210" Margin="0,0,16,8" AutomationProperties.AutomationId="HistorySearch" AutomationProperties.Name="搜索路径或检测依据" md:HintAssist.Hint="搜索路径或检测依据" TextChanged="FilterChanged"/>
+                            <ComboBox x:Name="DateFilter" Width="112" Margin="0,0,16,8" AutomationProperties.Name="扫描日期" SelectionChanged="FilterChanged">
+                                <ComboBoxItem>全部日期</ComboBoxItem><ComboBoxItem>今天</ComboBoxItem><ComboBoxItem>近 7 天</ComboBoxItem><ComboBoxItem>近 30 天</ComboBoxItem>
+                            </ComboBox>
+                            <ComboBox x:Name="StatusFilter" Width="160" Margin="0,0,8,8" AutomationProperties.Name="扫描状态" SelectionChanged="FilterChanged"/>
+                            <Button Content="清空筛选" AutomationProperties.AutomationId="ClearFilters" Style="{StaticResource PlainButton}" Click="ClearFilters"/>
+                            <Button Content="操作日志" AutomationProperties.AutomationId="Logs" Style="{StaticResource PlainButton}" Click="ShowLogs"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="Matches" Style="{StaticResource Small}" Margin="0,0,0,12"/>
+                    </StackPanel>
+                    <StackPanel x:Name="Records">
+                        <DockPanel x:Name="RecentTitle" Margin="0,23,0,10">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Click="ViewHistory" AutomationProperties.Name="全部记录">
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="全部记录"/><md:PackIcon Kind="ArrowRight" Width="18" Height="18" Margin="6,0,0,0"/></StackPanel>
+                            </Button>
+                            <TextBlock Text="最近扫描" Style="{StaticResource Section}"/>
+                        </DockPanel>
+                        <Border Style="{StaticResource Sheet}">
+                            <StackPanel>
+                                <StackPanel x:Name="NoRecords" Margin="0,21">
+                                    <md:PackIcon Kind="History" Width="32" Height="32" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="EmptyTitle" Text="还没有扫描记录" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,4"/>
+                                    <TextBlock x:Name="EmptyHint" Text="暂无宿主数据。" Style="{StaticResource Small}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <ItemsControl x:Name="HistoryList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource PlainButton}" Padding="6,10" Click="HistoryClick" AutomationProperties.Name="{Binding Target}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <md:PackIcon Kind="History" Width="22" Height="22" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                                    <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                                        <TextBlock Text="{Binding Target}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Ink}" ToolTip="{Binding Target}"/>
+                                                        <TextBlock Margin="0,4,0,0" Style="{StaticResource Small}">
+                                                            <Run Text="{Binding Started, Mode=OneWay, StringFormat={}{0:yyyy/MM/dd HH:mm}}"/><Run Text="   ·   已检查 "/><Run Text="{Binding Done, Mode=OneWay}"/><Run Text=" 项"/>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Status}" Style="{StaticResource Small}" Foreground="{DynamicResource Ink}"/>
+                                                    <md:PackIcon Grid.Column="3" Kind="ChevronRight" Width="20" Height="20" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel x:Name="Details" Visibility="Collapsed" Margin="0,22,0,0">
+                        <TextBlock Text="扫描详情与检测依据" Style="{StaticResource Section}"/>
+                        <TextBlock x:Name="Summary" TextWrapping="Wrap" Margin="0,8,0,14" Style="{StaticResource Small}"/>
+                        <Border Style="{StaticResource Sheet}">
+                            <StackPanel>
+                                <Button Click="ViewPath" Style="{StaticResource PlainButton}" Content="查看完整路径" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="Outcome" AutomationProperties.AutomationId="Outcome" Margin="0,6" TextWrapping="Wrap"/>
+                                <ListBox x:Name="Findings" MaxHeight="400" Background="Transparent" BorderThickness="0"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Row" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="0,14"><ContentPresenter/></Border>
+                                                <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Rail}"/></Trigger></ControlTemplate.Triggers>
+                                            </ControlTemplate></Setter.Value></Setter>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <WrapPanel>
+                                                    <TextBlock x:Name="FindingLabel" Text="{Binding Label}" FontWeight="SemiBold" Foreground="{DynamicResource Primary}" Margin="0,0,12,0"/>
+                                                    <TextBlock Text="{Binding Format}" Style="{StaticResource Small}"/>
+                                                </WrapPanel>
+                                                <TextBlock Text="{Binding Path}" TextWrapping="Wrap" Margin="0,6" Foreground="{DynamicResource Ink}"/>
+                                                <TextBlock Text="{Binding Detail}" Style="{StaticResource Small}"/>
+                                            </StackPanel>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Verdict}" Value="{x:Static local:Verdict.Threat}"><Setter TargetName="FindingLabel" Property="Foreground" Value="{DynamicResource Danger}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Verdict}" Value="{x:Static local:Verdict.Failed}"><Setter TargetName="FindingLabel" Property="Foreground" Value="{DynamicResource Danger}"/></DataTrigger>
+                                                <DataTrigger Binding="{Binding Verdict}" Value="{x:Static local:Verdict.Review}"><Setter TargetName="FindingLabel" Property="Foreground" Value="{DynamicResource Warning}"/></DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel x:Name="AppearancePanel" Visibility="Collapsed">
+                        <Border Style="{StaticResource Sheet}">
+                            <StackPanel>
+                                <TextBlock Text="主题与文字" Style="{StaticResource Section}" Margin="0,8,0,18"/>
+                                <DockPanel Margin="0,0,0,16">
+                                    <ToggleButton x:Name="FollowSystem" DockPanel.Dock="Right" AutomationProperties.AutomationId="FollowSystem" AutomationProperties.Name="跟随系统" Style="{StaticResource MaterialDesignSwitchToggleButton}" Click="ChangeTheme"/>
+                                    <TextBlock Text="跟随系统主题（由宿主提供）" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,16">
+                                    <md:PackIcon Kind="ThemeLightDark" Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                                    <ToggleButton x:Name="DarkTheme" DockPanel.Dock="Right" AutomationProperties.AutomationId="DarkTheme" AutomationProperties.Name="深色模式"
+                                                  Style="{StaticResource MaterialDesignSwitchToggleButton}" Click="ChangeTheme" Cursor="Hand"/>
+                                    <TextBlock VerticalAlignment="Center" Text="深色模式"/>
+                                </DockPanel>
+                                <Border Height="1" Background="{DynamicResource Line}"/>
+                                <DockPanel Margin="0,16,0,8">
+                                    <md:PackIcon Kind="FormatSize" Width="24" Height="24" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                                    <ToggleButton x:Name="LargeText" DockPanel.Dock="Right" AutomationProperties.AutomationId="LargeText" AutomationProperties.Name="大字模式"
+                                                  Style="{StaticResource MaterialDesignSwitchToggleButton}" Click="ChangeTheme" Cursor="Hand"/>
+                                    <TextBlock VerticalAlignment="Center" Text="大字模式"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <WrapPanel Margin="0,16,0,0">
+                            <Button Content="恢复默认外观" AutomationProperties.AutomationId="ResetAppearance" Style="{StaticResource PlainButton}" Click="ResetAppearance"/>
+                            <TextBlock x:Name="Saved" Style="{StaticResource Small}" AutomationProperties.LiveSetting="Polite"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+    <StackPanel Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,8,0">
+        <Button Style="{StaticResource Caption}" AutomationProperties.Name="最小化" ToolTip="最小化" Content="&#xE921;" Click="MinimizeWindow"/>
+        <Button AutomationProperties.AutomationId="MaxRestore" Click="MaxRestoreWindow">
+            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource Caption}">
+                <Setter Property="Content" Value="&#xE922;"/><Setter Property="ToolTip" Value="最大化"/><Setter Property="AutomationProperties.Name" Value="最大化"/>
+                <Style.Triggers><DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                    <Setter Property="Content" Value="&#xE923;"/><Setter Property="ToolTip" Value="还原"/><Setter Property="AutomationProperties.Name" Value="还原"/>
+                </DataTrigger></Style.Triggers>
+            </Style></Button.Style>
+        </Button>
+        <Button Tag="close" Style="{StaticResource Caption}" AutomationProperties.Name="关闭" ToolTip="关闭" Content="&#xE8BB;" Click="CloseWindow"/>
+    </StackPanel>
+    </Grid>
+    </Border>
+</Window>

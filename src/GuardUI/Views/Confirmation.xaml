@@ -1,0 +1,13 @@
+<Window x:Class="GuardUI.Confirmation" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="480" SizeToContent="Height" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource Ink}" FontFamily="Microsoft YaHei UI, Segoe UI">
+    <StackPanel Margin="24">
+        <TextBlock x:Name="Heading" Style="{StaticResource Section}"/>
+        <TextBox x:Name="Body" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap" MaxHeight="240"
+                 VerticalScrollBarVisibility="Auto" Margin="0,16" Foreground="{DynamicResource Ink}"/>
+        <WrapPanel HorizontalAlignment="Right">
+            <Button x:Name="Dismiss" Style="{StaticResource PlainButton}" IsCancel="True" Content="取消" Margin="0,0,16,0" AutomationProperties.AutomationId="Dismiss"/>
+            <Button x:Name="Accept" AutomationProperties.AutomationId="Confirm" Click="Accepted"/>
+        </WrapPanel>
+    </StackPanel>
+</Window>
